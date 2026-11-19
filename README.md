@@ -19,7 +19,23 @@ After pulling updates, run `stow --verbose --target="$HOME" .` from `~/.dotfiles
 
 ## AI coding agents
 
-Claude Code (`.claude/settings.json`), Codex (`.codex/config.toml`), and OpenCode (`.config/opencode/`) configs are tracked here. They route model requests through a local proxy; see [agent-gateway/README.md](agent-gateway/README.md) to set it up. The `agent-gateway` folder is not linked into your home directory.
+Claude Code (`.claude/settings.json`), Codex (`.codex/config.toml`), and OpenCode (`.config/opencode/opencode.json`) configs are tracked here. They send model requests through [agent-proxy](https://github.com/endalk200/agent-proxy) at `http://127.0.0.1:8318`, which serves the Claude and ChatGPT subscriptions signed in to it. Each client reads the proxy key with `agent-proxy key` or from `~/.local/share/agent-proxy/key`.
+
+To set agent-proxy up on a new machine, install it from its repo (`bun run install-local`, then `agent-proxy daemon install`), add each account with `agent-proxy accounts add claude` or `codex`, and point a client at it with `agent-proxy connect <client>`. `connect` writes through these files' links into this repo.
+
+[Executor](executor/README.md) serves the agents' shared MCP tools.
+
+### Fall back to CLIProxyAPI
+
+CLIProxyAPI still runs on standby at `http://127.0.0.1:8317` (`brew services`), with its own logins in `~/.cli-proxy-api` and its key in `~/.local/share/agent-gateway/client-key`. Oh My CPA (`http://127.0.0.1:8080`) still records what goes through it. To use it instead of agent-proxy, change these settings and restart the clients:
+
+- **Claude Code** (`.claude/settings.json`): `env.ANTHROPIC_BASE_URL` to `http://127.0.0.1:8317`, and `apiKeyHelper` to `cat /Users/endalk200/.local/share/agent-gateway/client-key`.
+- **Codex** (`.codex/config.toml`): `model_provider = "cliproxyapi"`. That provider is already defined there.
+- **OpenCode** (`.config/opencode/opencode.json`): in the `claude-agent` and `agent-proxy-codex` providers, set `baseURL` to `http://127.0.0.1:8317` and `http://127.0.0.1:8317/v1`, and `apiKey` to `{file:~/.local/share/agent-gateway/client-key}`.
+
+To go back, run `agent-proxy connect <client>` for each one, and set Codex's `model_provider` back to `"agent-proxy"`.
+
+Logins CLIProxyAPI has not used for months may have expired. Sign in again with `cliproxyapi --claude-login` or `--codex-login`.
 
 ## Agent skills
 

@@ -13,46 +13,29 @@
     }
   ],
   "providers": {
-    "cliproxy-claude": {
-      "name": "CLI Proxy (Claude)",
-      "canonical": "anthropic",
-      "package": "@opencode/ai/providers/anthropic",
+    "claude-agent": {
       "settings": {
-        "baseURL": "http://127.0.0.1:8317/v1",
-        "apiKey": "{file:~/.local/share/agent-gateway/client-key}"
-      },
-      "models": {
-        "claude-fable-5-1": {
-          "name": "Claude Fable 5.1"
-        },
-        "claude-opus-5-5": {
-          "name": "Claude Opus 5.5"
-        },
-        "claude-sonnet-5-5": {
-          "name": "Claude Sonnet 5.5"
-        },
-        "claude-haiku-5-5": {
-          "name": "Claude Haiku 5.5"
-        }
+        "baseURL": "http://127.0.0.1:8318",
+        "apiKey": "{file:~/.local/share/agent-proxy/key}"
       }
     },
-    "cliproxy-codex": {
-      "name": "CLI Proxy (Codex)",
+    "agent-proxy-codex": {
+      "name": "agent-proxy (Codex)",
       "canonical": "openai",
       "package": "@opencode/ai/providers/openai/responses",
       "settings": {
-        "baseURL": "http://127.0.0.1:8317/v1",
-        "apiKey": "{file:~/.local/share/agent-gateway/client-key}"
+        "baseURL": "http://127.0.0.1:8318/backend-api/codex",
+        "apiKey": "{file:~/.local/share/agent-proxy/key}"
       },
       "models": {
-        "gpt-6-astra": {
-          "name": "GPT-6 Astra"
-        },
         "gpt-6.1-sol": {
           "name": "GPT-6.1 Sol"
         },
         "gpt-6.1-terra": {
           "name": "GPT-6.1 Terra"
+        },
+        "gpt-6-astra": {
+          "name": "GPT-6 Astra"
         },
         "gpt-6-luna": {
           "name": "GPT-6 Luna"
@@ -239,7 +222,7 @@
       }
     }
   },
-  "model": "cliproxy-claude/claude-opus-5-5",
+  "model": "github-copilot/claude-opus-5.5",
   "websearch": {
     "provider": "random"
   }

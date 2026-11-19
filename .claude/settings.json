@@ -32,8 +32,8 @@
   },
   "theme": "dark",
   "env": {
-    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8317",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8318",
     "API_TIMEOUT_MS": "600000"
   },
-  "apiKeyHelper": "/Users/endalk200/.local/bin/agent-gateway key"
+  "apiKeyHelper": "/Users/endalk200/.local/bin/agent-proxy key"
 }

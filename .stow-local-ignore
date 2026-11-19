@@ -19,5 +19,5 @@ _darcs
 ^/README.*
 ^/LICENSE.*
 ^/COPYING
-^/agent-gateway
+^/executor
 ^/skills-lock\.json
