@@ -62,7 +62,7 @@ alias fcd='cd ~/src && cd "$(find . -type d \( -path '\''*/.git'\'' -o -path '\'
 alias lgit="lazygit"
 alias ldocker="lazydocker"
 alias clear="clear && printf '\e[3J'"
-alias ls="ls --color"
+alias ls="ls --color=auto"
 alias tree='tree -a -I ".git|node_modules"'
 alias rip="~/.dotfiles/rip.sh"
 alias air="~/go/bin/air"
@@ -155,8 +155,8 @@ export OPENCODE_EXPERIMENTAL_PLAN_MODE=1
 # bun completions
 [ -s "/Users/endalk200/.bun/_bun" ] && source "/Users/endalk200/.bun/_bun"
 
-# >>> grok installer >>>
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-# <<< grok installer <<<
+# Android development (Darash mobile)
+export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+path=("$JAVA_HOME/bin" "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" "$ANDROID_HOME/cmdline-tools/latest/bin" $path)
+typeset -U path
