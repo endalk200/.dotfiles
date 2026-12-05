@@ -13,35 +13,6 @@
     }
   ],
   "providers": {
-    "claude-agent": {
-      "settings": {
-        "baseURL": "http://127.0.0.1:8318",
-        "apiKey": "{file:~/.local/share/agent-proxy/key}"
-      }
-    },
-    "agent-proxy-codex": {
-      "name": "agent-proxy (Codex)",
-      "canonical": "openai",
-      "package": "@opencode/ai/providers/openai/responses",
-      "settings": {
-        "baseURL": "http://127.0.0.1:8318/backend-api/codex",
-        "apiKey": "{file:~/.local/share/agent-proxy/key}"
-      },
-      "models": {
-        "gpt-6.1-sol": {
-          "name": "GPT-6.1 Sol"
-        },
-        "gpt-6.1-terra": {
-          "name": "GPT-6.1 Terra"
-        },
-        "gpt-6-astra": {
-          "name": "GPT-6 Astra"
-        },
-        "gpt-6-luna": {
-          "name": "GPT-6 Luna"
-        }
-      }
-    },
     "bethelAIGateway": {
       "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "Bethel AI Gateway",
@@ -197,28 +168,42 @@
           }
         }
       }
+    },
+    "claude-agent": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:8318",
+        "apiKey": "{file:~/.local/share/agent-proxy/key}"
+      }
+    },
+    "agent-proxy-codex": {
+      "name": "agent-proxy (Codex)",
+      "canonical": "openai",
+      "package": "@opencode/ai/providers/openai/responses",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8318/backend-api/codex",
+        "apiKey": "{file:~/.local/share/agent-proxy/key}"
+      },
+      "models": {
+        "gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol"
+        },
+        "gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra"
+        },
+        "gpt-6-astra": {
+          "name": "GPT-6 Astra"
+        },
+        "gpt-6-luna": {
+          "name": "GPT-6 Luna"
+        }
+      }
     }
   },
   "mcp": {
     "servers": {
-      "linear": {
-        "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "mcp-remote",
-          "https://mcp.linear.app/mcp"
-        ],
-        "disabled": true
-      },
-      "context7": {
+      "executor": {
         "type": "remote",
-        "url": "https://mcp.context7.com/mcp",
-        "disabled": true
-      },
-      "posthog": {
-        "type": "remote",
-        "url": "https://mcp.posthog.com/mcp"
+        "url": "http://127.0.0.1:4312/mcp"
       }
     }
   },

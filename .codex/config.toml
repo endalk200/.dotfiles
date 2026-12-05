@@ -1,4 +1,4 @@
-model = "gpt-6-astra"
+model = "gpt-6-luna"
 model_reasoning_effort = "high"
 model_provider = "agent-proxy"
 
@@ -22,10 +22,6 @@ source = "/Users/endalk200/.codex/.tmp/bundled-marketplaces/openai-bundled"
 [marketplaces.openai-primary-runtime]
 source_type = "local"
 source = "/Users/endalk200/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
-
-[marketplaces.posthog]
-source_type = "git"
-source = "https://github.com/PostHog/ai-plugin.git"
 
 [projects."/Users/endalk200/Documents/Codex/2026-04-19-what-version-of-jw-library-do"]
 trust_level = "trusted"
@@ -196,9 +192,6 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/endalk200/src/projects/bethel/fearlessly"]
-trust_level = "trusted"
-
-[projects."/Users/endalk200/src/projects/experiments/executor.poc"]
 trust_level = "trusted"
 
 [projects."/Users/endalk200/Documents/Codex/2026-06-27/co"]
@@ -408,11 +401,20 @@ trust_level = "trusted"
 [projects."/Users/endalk200/Documents/Codex/2026-09-24/i-x20"]
 trust_level = "trusted"
 
+[projects."/Users/endalk200/src/projects/bethel/documentation"]
+trust_level = "trusted"
+
+[projects."/Users/endalk200/src/projects/personal/agent-proxy"]
+trust_level = "trusted"
+
+[projects."/Users/endalk200/src/projects/personal/@launchkey/fs.launchkey"]
+trust_level = "trusted"
+
+[projects."/Users/endalk200/src/projects/bethel/darash"]
+trust_level = "trusted"
+
 [plugins."documents@openai-primary-runtime"]
 enabled = false
-
-[plugins."github@openai-curated"]
-enabled = true
 
 [plugins."codex-security@openai-curated"]
 enabled = true
@@ -444,9 +446,6 @@ enabled = true
 [plugins."unified-computer-use@openai-bundled"]
 enabled = true
 
-[plugins."posthog@posthog"]
-enabled = true
-
 [features]
 context_management.experimental_mode = true
 hooks = true
@@ -465,7 +464,7 @@ screen_reader_detection_done = true
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 2
-"gpt-6.1-sol" = 1
+"gpt-6.1-sol" = 2
 
 [[skills.config]]
 path = "/Users/endalk200/src/projects/bethel/skopeo/.agents/skills/engineering-guidelines/SKILL.md"
@@ -528,7 +527,6 @@ appearanceLightCodeThemeId = "everforest"
 appearanceTheme = "system"
 show-context-window-usage = true
 dock-icon-preference = "codex-system"
-followUpQueueMode = "queue"
 dictationDictionary = []
 enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "max"]
 microphoneInputDeviceId = "f2c73619d04aff343ecc8eaa756467a47f6058e932e0ad191ea484cef4a59b07"
@@ -536,6 +534,7 @@ realtimeVoiceScreenContextEnabled = true
 toys-audio-visualizer-enabled = false
 avatar-overlay-pet-visible = false
 default-workspace-full-view = false
+migratedFollowUpQueueToSteer = true
 
 [desktop.appearanceLightChromeTheme]
 accent = "#93b259"
@@ -597,32 +596,32 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1021.31345"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/endalk200/.codex/plugins/cache/openai-bundled/browser/26.1021.31345/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1117.41037"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/endalk200/.codex/plugins/cache/openai-bundled/browser/26.1117.41037/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/endalk200/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.computer-use]
-command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+command = "/Users/endalk200/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
 args = ["mcp"]
-cwd = "."
-enabled = false
-
-[mcp_servers.openaiDeveloperDocs]
-url = "https://developers.openai.com/mcp"
-
-[mcp_servers.posthog]
-startup_timeout_sec = 30
-url = "https://mcp.posthog.com/mcp"
-
-[apps.connector_947e0d954944416db111db556030eea6]
+cwd = "/Users/endalk200/.codex/computer-use"
 enabled = true
+
+# Shared tools (Stripe, PostHog, docs, ...) through the local Executor service.
+# Started at login by its launch agent; see ~/.dotfiles/executor. Sign in: codex mcp login executor
+[mcp_servers.executor]
+url = "http://127.0.0.1:4312/mcp"
+
+# Google Calendar, DigitalOcean, and Gmail stay off even if the ChatGPT account still links them.
+[apps.connector_947e0d954944416db111db556030eea6]
+enabled = false
 
 [apps.asdk_app_6a3c278c93ac8191b29768648d63a754]
 enabled = false
 
 [apps.connector_2128aebfecb84f64a069897515042a44]
-enabled = true
+enabled = false
 
 [apps.connector_20205bf7d4e99a89d7154bb849718324]
 enabled = true

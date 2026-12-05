@@ -1,0 +1,11 @@
+{
+  "name": "endalk200",
+  "owner": { "name": "endalk200" },
+  "plugins": [
+    {
+      "name": "executor",
+      "source": "./executor",
+      "description": "Connects Claude Code to the local Executor MCP server."
+    }
+  ]
+}

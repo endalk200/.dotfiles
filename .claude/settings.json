@@ -1,5 +1,14 @@
 {
+  "apiKeyHelper": "/Users/endalk200/.local/bin/agent-proxy key",
   "cleanupPeriodDays": 3650,
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8318",
+    "API_TIMEOUT_MS": "600000"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "model": "opus",
   "hooks": {
     "SessionStart": [
@@ -14,14 +23,11 @@
       }
     ]
   },
-  "enabledPlugins": {
-    "posthog@posthog": true
-  },
   "extraKnownMarketplaces": {
-    "posthog": {
+    "endalk200": {
       "source": {
-        "source": "github",
-        "repo": "PostHog/ai-plugin"
+        "source": "directory",
+        "path": "/Users/endalk200/.dotfiles/claude-plugins"
       }
     }
   },
@@ -31,9 +37,7 @@
     }
   },
   "theme": "dark",
-  "env": {
-    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8318",
-    "API_TIMEOUT_MS": "600000"
-  },
-  "apiKeyHelper": "/Users/endalk200/.local/bin/agent-proxy key"
+  "enabledPlugins": {
+    "executor@endalk200": true
+  }
 }

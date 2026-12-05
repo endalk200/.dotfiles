@@ -1,0 +1,5 @@
+{
+  "name": "executor",
+  "version": "1.0.0",
+  "description": "Connects Claude Code to the local Executor MCP server at http://127.0.0.1:4312/mcp."
+}
