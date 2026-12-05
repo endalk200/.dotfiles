@@ -1,0 +1,2 @@
+# Scrawl writes a generated ingest token into its config; strip it before it reaches git.
+.config/scrawl/config.json filter=strip-scrawl-token

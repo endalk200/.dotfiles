@@ -20,5 +20,6 @@ _darcs
 ^/LICENSE.*
 ^/COPYING
 ^/executor
+\.gitattributes
 ^/claude-plugins
 ^/skills-lock\.json

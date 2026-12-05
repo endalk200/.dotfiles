@@ -17,6 +17,18 @@ If Stow reports conflicts, move the existing conflicting configs to a backup loc
 
 After pulling updates, run `stow --verbose --target="$HOME" .` from `~/.dotfiles` again to link new files.
 
+## Scrawl
+
+`.config/scrawl/config.json` sets Scrawl's shortcuts: Record is `⇧⌘W` and Paste last capture is `⇧⌘V`, which keeps `⌥⇧S` and `⌥⇧V` free for AeroSpace. Stow links the whole `~/.config/scrawl` folder, because Scrawl saves by replacing the file, which would break a link to the file alone. Scrawl reads the file at launch, so restart it after editing.
+
+Scrawl also writes a generated `ingestToken` into this file. A git filter removes it before it is committed. Git filters live in each clone's local config, so set it up after cloning:
+
+```sh
+git config filter.strip-scrawl-token.clean "jq 'del(.ingestToken)'"
+git config filter.strip-scrawl-token.smudge cat
+git config filter.strip-scrawl-token.required true
+```
+
 ## AI coding agents
 
 Claude Code (`.claude/settings.json`), Codex (`.codex/config.toml`), and OpenCode (`.config/opencode/opencode.json`) configs are tracked here. They send model requests through [agent-proxy](https://github.com/endalk200/agent-proxy) at `http://127.0.0.1:8318`, which serves the Claude and ChatGPT subscriptions signed in to it. Each client reads the proxy key with `agent-proxy key` or from `~/.local/share/agent-proxy/key`.
