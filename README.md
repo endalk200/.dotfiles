@@ -65,6 +65,8 @@ Name both agents when adding. With only `claude-code`, the CLI copies the skill 
 
 `.agents/skills/rex` comes from `rex skill setup`, not the skills repository.
 
+`.agents/skills/ardia` and `.agents/skills/cua-driver` come from the Ardia CLI, not the skills repository. Ardia won't install into `~/.agents` because it is a link, so install from this folder instead: `cd ~/.dotfiles && ardia skills install --target general --project`. Ardia records that folder and rewrites it on each CLI update. CLI updates also run `ardia skills install --auto`, which can put copies back in `~/.claude/skills` or `~/.config/opencode/skills`. Delete those copies and rerun Stow.
+
 ## Tools Configured
 
 - Neovim
