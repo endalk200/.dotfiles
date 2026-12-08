@@ -1,3 +1,4 @@
 /.opencode/plans
 .env
 .config/scrawl/*.tmp
+/.agents/.skill-lock.json
