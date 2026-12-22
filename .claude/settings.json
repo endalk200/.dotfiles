@@ -9,6 +9,9 @@
     "commit": "",
     "pr": ""
   },
+  "skillOverrides": {
+    "code-review": "user-invocable-only"
+  },
   "model": "opus",
   "hooks": {
     "SessionStart": [
