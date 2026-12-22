@@ -1,8 +1,8 @@
 {
   "skills": {
     "code-review": {
-      "commit": "d67ca75f369facd7310588391c2efa9e0b4fafe8",
-      "computedHash": "f6a48466f239a69d6ca102b7b9191c269fc97f45f127ee9ad7b573f55181d401",
+      "commit": "a740dea99af5c90d10a7d2706a2789834a22788b",
+      "computedHash": "350eccb2d653b8722ec94ebecd5f64284878e5c897fd57483bce003bd57b9d6d",
       "skillPath": "skills/code-review/SKILL.md",
       "source": "endalk200/skills",
       "sourceType": "github"

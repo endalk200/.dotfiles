@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Code Review
 
-You are the judge of review findings. Spin up a subagent for a code review. Use gpt 6.2 sol high on codex and opus 5.5 on opencode github copilot.
+You are the judge of review findings. Spin up a subagent for a code review. Use gpt 6.3 astra high on codex and opus 5.6 on opencode github copilot.
 
 ## Triage every finding
 
